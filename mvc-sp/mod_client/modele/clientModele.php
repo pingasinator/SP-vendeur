@@ -133,4 +133,29 @@ class ClientModele extends Modele
             $client->setStat02(round($val1['st02'] / $val2['allcommands'] * 100,2));
         }
     }
+
+    public function getClientTopFive(ClientTable $client){
+        $sql = "SELECT 
+                    produit.designation, 
+                    sum(ligne_commande.quantite_demandee) as quantite
+                FROM produit 
+                    right join ligne_commande on produit.reference = ligne_commande.reference 
+                    right join commande on ligne_commande.numero = commande.numero
+                    right join client on commande.codec = client.codec
+                where client.nom = ? and commande.valide
+                GROUP BY produit.designation 
+                ORDER BY quantite DESC
+                LIMIT 5";
+
+
+        $idRequete = $this->executeRequete($sql, [$client->getNom()]);
+        $produits = array();
+        if($idRequete->rowCount() > 0){
+            while($line = $idRequete->fetch(PDO::FETCH_ASSOC)){
+                $produits[] = $line;
+            }
+        }
+
+        $client->setTopFive($produits);
+    }
 }

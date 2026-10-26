@@ -22,6 +22,8 @@ class ClientTable
     private $stat01 = 0;
     private $stat02 = 0.0;
 
+    private $topFive = array();
+
     public function hydrater(array $data)
     {
         foreach ($data as $key => $value) {
@@ -93,6 +95,10 @@ class ClientTable
 
     public function getStat02(): float{
         return $this->stat02;
+    }
+
+    public function getTopFive(): array{
+        return $this->topFive;
     }
 
     public function getEmail(){
@@ -182,5 +188,9 @@ class ClientTable
 
     public function setMot_de_passe($mot_de_passe): void{
         $this->mot_de_passe = $mot_de_passe;
+    }
+
+    public function setTopFive(array $topFive): void{
+        $this->topFive = $topFive;
     }
 }

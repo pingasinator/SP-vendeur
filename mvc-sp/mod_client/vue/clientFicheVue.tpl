@@ -253,7 +253,14 @@
                         <div class="card-body">
                             <div class="form-group"><strong>CA réalisé : {$unClient->getStat01()}€ </strong></div>
                             <div class="form-group"><strong>Pourcentage du CA réalisé : {$unClient->getStat02()}%</strong></div>
-                            <div class="form-group"><strong>Ses meilleurs achats {* (les 5 articles les plus achetés) *} : </strong></div>
+                            <div class="form-group">
+                                <strong>Ses meilleurs achats {* (les 5 articles les plus achetés) *} : </strong>
+                                <ul>
+                                    {foreach from=$unClient->getTopFive() item=produit}
+                                        <li>{$produit['designation']} : {$produit['quantite']}</li>
+                                    {/foreach}
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -31,6 +31,7 @@ class ClientControleur{
 
         $this->oModele->stat01($client);
         $this->oModele->stat02($client);
+        $this->oModele->getClientTopFive($client);
 
         $this->oVue->genererAffichageFiche($client);
     }

@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.5, created on 2026-10-22 14:43:13
+/* Smarty version 4.5.5, created on 2026-10-26 09:12:47
   from 'C:\laragon\www\SP-vendeur\mvc-sp\mod_client\vue\clientFicheVue.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.5',
-  'unifunc' => 'content_6ada21010b0be7_90634237',
+  'unifunc' => 'content_6adf198f188e65_74929315',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'c9a523c45a80d1099973bee4bc8e6b59946f7f7a' => 
     array (
       0 => 'C:\\laragon\\www\\SP-vendeur\\mvc-sp\\mod_client\\vue\\clientFicheVue.tpl',
-      1 => 1792680190,
+      1 => 1793005964,
       2 => 'file',
     ),
   ),
@@ -22,7 +22,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:public/header.tpl' => 1,
   ),
 ),false)) {
-function content_6ada21010b0be7_90634237 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6adf198f188e65_74929315 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!doctype html>
 <!--[if lt IE 7]>
 <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
@@ -307,7 +307,23 @@ function content_6ada21010b0be7_90634237 (Smarty_Internal_Template $_smarty_tpl)
 € </strong></div>
                             <div class="form-group"><strong>Pourcentage du CA réalisé : <?php echo $_smarty_tpl->tpl_vars['unClient']->value->getStat02();?>
 %</strong></div>
-                            <div class="form-group"><strong>Ses meilleurs achats  : </strong></div>
+                            <div class="form-group">
+                                <strong>Ses meilleurs achats  : </strong>
+                                <ul>
+                                    <?php
+$_from = $_smarty_tpl->smarty->ext->_foreach->init($_smarty_tpl, $_smarty_tpl->tpl_vars['unClient']->value->getTopFive(), 'produit');
+$_smarty_tpl->tpl_vars['produit']->do_else = true;
+if ($_from !== null) foreach ($_from as $_smarty_tpl->tpl_vars['produit']->value) {
+$_smarty_tpl->tpl_vars['produit']->do_else = false;
+?>
+                                        <li><?php echo $_smarty_tpl->tpl_vars['produit']->value['designation'];?>
+ : <?php echo $_smarty_tpl->tpl_vars['produit']->value['quantite'];?>
+</li>
+                                    <?php
+}
+$_smarty_tpl->smarty->ext->_foreach->restore($_smarty_tpl, 1);?>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
