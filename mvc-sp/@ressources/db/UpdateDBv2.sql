@@ -19,7 +19,7 @@ START TRANSACTION;
         ADD COLUMN `payer_frais_liraison` BOOLEAN;
 
     ALTER TABLE `client`
-        ADD COLUMN `actif` BOOLEAN,
+        ADD COLUMN `actif` BOOLEAN NOT NULL DEFAULT FALSE,
         ADD COLUMN `email` VARCHAR(255),
         ADD COLUMN `mot_de_passe` VARCHAR(255),
         ADD COLUMN `modifier_mdp` BOOLEAN DEFAULT TRUE;
