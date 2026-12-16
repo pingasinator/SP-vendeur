@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.5, created on 2026-12-16 13:12:34
+/* Smarty version 4.5.5, created on 2026-12-16 15:32:38
   from 'C:\laragon\www\SP-vendeur\mvc-sp\mod_commande\vue\commandeListeProduitsVue.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.5',
-  'unifunc' => 'content_6b228e421c2c92_12802262',
+  'unifunc' => 'content_6b22af16f13c46_60832915',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'd13a1032440335130e3bcb0cfdaeccb890b68a60' => 
     array (
       0 => 'C:\\laragon\\www\\SP-vendeur\\mvc-sp\\mod_commande\\vue\\commandeListeProduitsVue.tpl',
-      1 => 1797426462,
+      1 => 1797426936,
       2 => 'file',
     ),
   ),
@@ -22,7 +22,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:public/header.tpl' => 1,
   ),
 ),false)) {
-function content_6b228e421c2c92_12802262 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6b22af16f13c46_60832915 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!doctype html>
 <!--[if lt IE 7]>
 <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
@@ -90,7 +90,8 @@ function content_6b228e421c2c92_12802262 (Smarty_Internal_Template $_smarty_tpl)
         <div class="col-sm-4">
             <div class="page-header float-left">
                 <div class="page-title">
-                    <h1>La divine gourmandise</h1>
+                    <h1><?php echo $_smarty_tpl->tpl_vars['slogan']->value;?>
+</h1>
                 </div>
             </div>
         </div>

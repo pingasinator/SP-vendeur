@@ -141,6 +141,7 @@ class CommandeModele extends Modele
 
     public function modifierLigneCommande($numero,$numeroLigne,$quantite){
         $sql = "UPDATE ligne_commande SET quantite_demandee = ? WHERE numero = ? AND numero_ligne = ?";
+
         $this->executeRequete($sql, [$quantite,$numero,$numeroLigne]);
     }
 
@@ -149,6 +150,7 @@ class CommandeModele extends Modele
         $commande->setEtat(intval($commande->getTotal_HT() == 0));
         if($commande->getEtat() == 1){
             $commande->setValide(0);
+            $commande->setDate_livraison(null);
             Commande::setErrorMessage("Commande annulée");
         }else if($commande->getDate_livraison() != "" || $dateLivraison != ""){
             if($this->verifierStock($numero)){
