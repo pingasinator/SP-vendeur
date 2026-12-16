@@ -1,26 +1,10 @@
 <?php
 
-class CommandeVue
+class CommandeVue extends Vue
 {
-    //Propriété récupérant les paramètres ($_REQUEST fichier index)
-    private $parametre = array(); //tableau
-
-    private $tpl; // objet de type Smarty (Moteur de templates)
-
-
-    public function __construct($parametre)
+    protected function chargementValeurs()
     {
-        // initialisation de la propriété $parametre
-        $this->parametre = $parametre;
-
-        $this->tpl = new Smarty();
-
-    }
-
-    private function chargementValeurs()
-    {
-
-        $this->tpl->assign('login', $_SESSION['login']);
+        parent::chargementValeurs();
 
         $this->tpl->assign('errorMessage', Commande::getErrorMessage());
 

@@ -1,16 +1,13 @@
 START TRANSACTION;
 
-    CREATE TABLE `parametrage_commande`(
+    CREATE TABLE `parametrage`(
         id INT PRIMARY KEY AUTO_INCREMENT,
-        numero INT NOT NULL,
         montant_min_livraison DOUBLE NOT NULL,
         montant_frais_port DOUBLE NOT NULL,
         marge DOUBLE,
         date_modification DATETIME
     );
 
-    ALTER TABLE `parametrage_commande`
-        ADD CONSTRAINT fk_commande FOREIGN KEY (numero) REFERENCES commande(numero);
 
     ALTER TABLE `commande`
         ADD COLUMN `finaliser` BOOLEAN DEFAULT FALSE,

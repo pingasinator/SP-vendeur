@@ -1,32 +1,7 @@
 <?php
 
-class AuthentificationVue
+class AuthentificationVue extends Vue
 {
-    //Propriété récupérant les paramètres ($_REQUEST fichier index)
-    private $parametre = array(); //tableau
-
-    private $tpl; // objet de type Smarty (Moteur de templates)
-
-
-    public function __construct($parametre)
-    {
-        // initialisation de la propriété $parametre
-        $this->parametre = $parametre;
-
-        $this->tpl = new Smarty();
-
-    }
-
-    private function chargementValeurs()
-    {
-
-
-        $this->tpl->assign('login', 'Ici le nom de la personne authentifiée');
-
-        $this->tpl->assign('tabBord', 'ICI MON TABLEAU DE BORD CF. Olivier LASSERRE');
-
-    }
-
 
     public function genererAffichageAuthentification()
     {

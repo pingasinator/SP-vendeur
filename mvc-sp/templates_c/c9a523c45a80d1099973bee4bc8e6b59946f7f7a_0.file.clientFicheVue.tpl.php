@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.5, created on 2026-10-26 09:12:47
+/* Smarty version 4.5.5, created on 2026-12-16 13:30:03
   from 'C:\laragon\www\SP-vendeur\mvc-sp\mod_client\vue\clientFicheVue.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.5',
-  'unifunc' => 'content_6adf198f188e65_74929315',
+  'unifunc' => 'content_6b22925bd2ba40_62429201',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'c9a523c45a80d1099973bee4bc8e6b59946f7f7a' => 
     array (
       0 => 'C:\\laragon\\www\\SP-vendeur\\mvc-sp\\mod_client\\vue\\clientFicheVue.tpl',
-      1 => 1793005964,
+      1 => 1797426963,
       2 => 'file',
     ),
   ),
@@ -22,7 +22,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:public/header.tpl' => 1,
   ),
 ),false)) {
-function content_6adf198f188e65_74929315 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6b22925bd2ba40_62429201 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!doctype html>
 <!--[if lt IE 7]>
 <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
@@ -90,7 +90,8 @@ function content_6adf198f188e65_74929315 (Smarty_Internal_Template $_smarty_tpl)
         <div class="col-sm-4">
             <div class="page-header float-left">
                 <div class="page-title">
-                    <h1>LE SLOGAN SPARYS !</h1>
+                    <h1><?php echo $_smarty_tpl->tpl_vars['slogan']->value;?>
+</h1>
                 </div>
             </div>
         </div>

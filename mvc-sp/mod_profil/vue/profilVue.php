@@ -1,31 +1,7 @@
 <?php
 
-class ProfilVue
+class ProfilVue extends Vue
 {
-    //Propriété récupérant les paramètres ($_REQUEST fichier index)
-    private $parametre = array(); //tableau
-
-    private $tpl; // objet de type Smarty (Moteur de templates)
-
-
-    public function __construct($parametre)
-    {
-        // initialisation de la propriété $parametre
-        $this->parametre = $parametre;
-
-        $this->tpl = new Smarty();
-
-    }
-
-    private function chargementValeurs()
-    {
-
-        $this->tpl->assign('login', $_SESSION['login']);
-
-        $this->tpl->assign('tabBord', 'ICI MON TABLEAU DE BORD CF. Olivier LASSERRE');
-
-    }
-
     public function genererAffichageModificationFiche($profil)
     {
         $this->chargementValeurs();
@@ -37,7 +13,5 @@ class ProfilVue
         $this->tpl->assign('errorMessage', Profil::getErrorMessage());
 
         $this->tpl->display('mod_profil/vue/profilModificationFicheVue.tpl');
-
-        echo Profil::getErrorMessage();
     }
 }

@@ -4,22 +4,8 @@
  * Class AccueilVue
  * Classe gérant le mappage php <=> html à l'aide PROCHAINEMENT (!!) du moteur de template smarty
  */
-class AccueilVue
+class AccueilVue extends Vue
 {
-    //Propriété récupérant les paramètres ($_REQUEST fichier index)
-    private $parametre = array(); //tableau
-
-    private $tpl; // objet de type Smarty (Moteur de templates)
-
-
-    public function __construct($parametre){
-        // initialisation de la propriété $parametre
-        $this->parametre = $parametre;
-
-        $this->tpl = new Smarty();
-
-    }
-
     public function genererAffichageListe(){
 
         $this->tpl->assign('login', $_SESSION['login']);

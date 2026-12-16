@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.5, created on 2026-06-17 11:55:06
+/* Smarty version 4.5.5, created on 2026-12-16 13:18:41
   from 'C:\laragon\www\SP-vendeur\mvc-sp\mod_client\vue\clientListeVue.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.5',
-  'unifunc' => 'content_6a328b1a8a3951_74876709',
+  'unifunc' => 'content_6b228fb11c6072_13529146',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '68af008a7ebf1f1cb8077d9ed3554a92f1d8f0e9' => 
     array (
       0 => 'C:\\laragon\\www\\SP-vendeur\\mvc-sp\\mod_client\\vue\\clientListeVue.tpl',
-      1 => 1781697304,
+      1 => 1797426995,
       2 => 'file',
     ),
   ),
@@ -22,7 +22,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     'file:public/header.tpl' => 1,
   ),
 ),false)) {
-function content_6a328b1a8a3951_74876709 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6b228fb11c6072_13529146 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!doctype html>
 <!--[if lt IE 7]>
 <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
@@ -89,7 +89,8 @@ function content_6a328b1a8a3951_74876709 (Smarty_Internal_Template $_smarty_tpl)
         <div class="col-sm-4">
             <div class="page-header float-left">
                 <div class="page-title">
-                    <h1>LE SLOGAN SPARYS !</h1>
+                    <h1><?php echo $_smarty_tpl->tpl_vars['slogan']->value;?>
+</h1>
                 </div>
             </div>
         </div>
@@ -97,7 +98,6 @@ function content_6a328b1a8a3951_74876709 (Smarty_Internal_Template $_smarty_tpl)
             <div class="page-header float-right">
                 <div class="page-title">
                     <ol class="breadcrumb text-right">
-                        <!-- PLACER LE FIL D'ARIANE -->
                         <li><a href="index.php">Accueil</a></li>
                         <li><a href="index.php?gestion=client">Clients</a></li>
                         <li class="active"><?php echo $_smarty_tpl->tpl_vars['titrePage']->value;?>

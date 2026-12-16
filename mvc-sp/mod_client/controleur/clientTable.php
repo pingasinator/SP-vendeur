@@ -101,7 +101,7 @@ class ClientTable
         return $this->topFive;
     }
 
-    public function getEmail(){
+    public function getEmail(): string{
         return $this->email;
     }
 
@@ -178,8 +178,12 @@ class ClientTable
         $this->stat02 = $stat02;
     }
 
-    public function setEmail( $email): void{
-        $this->email = $email;
+    public function setEmail($email): void{
+        if($email !== null){
+            $this->email = $email;
+        }else{
+            $this->email = '';
+        }
     }
 
     public function setActif(bool $actif): void{
@@ -187,7 +191,11 @@ class ClientTable
     }
 
     public function setMot_de_passe($mot_de_passe): void{
-        $this->mot_de_passe = $mot_de_passe;
+        if($mot_de_passe !== null){
+            $this->mot_de_passe = $mot_de_passe;
+        }else{
+            $this->mot_de_passe = "";
+        }
     }
 
     public function setTopFive(array $topFive): void{

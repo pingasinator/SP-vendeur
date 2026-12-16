@@ -20,8 +20,6 @@ class Produit
 
     public function choixAction()
     {
-
-
         if (isset($this->parametre['action'])) {
 
             switch ($this->parametre['action']) {
@@ -39,9 +37,5 @@ class Produit
             // Méthode par défaut si aucune action n'est spécifiée
             $this->oControleur->lister();
         }
-
-
     }
-
-
 }
